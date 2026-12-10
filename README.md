@@ -38,6 +38,14 @@ Cùng một ứng dụng bộ đếm được xây dựng trên 3 framework. M�
 3. Viết composable `CounterScreen`, quản lý trạng thái bằng `remember { mutableStateOf(0) }`.
 4. Gradle build thành công và chạy trên emulator.
 
+**SDK Manager** (Command-line Tools, NDK, Emulator, Platform-Tools đã cài):
+
+![SDK Manager](screenshots/compose-sdk-manager.png)
+
+**Ứng dụng Compose chạy trên emulator:**
+
+![Compose app running](screenshots/compose-app-running.webp)
+
 ### 1.2 Flutter
 
 1. Tải `flutter_windows_3.50.2-stable.zip` và giải nén vào `D:\flutter_windows_3.50.2-stable\` (đường dẫn không có dấu cách).
@@ -49,6 +57,29 @@ Cùng một ứng dụng bộ đếm được xây dựng trên 3 framework. M�
 7. Tạo project bằng `flutter create flutter_counter` và cài **NDK** (xem mục 2).
 8. Chạy `flutter run -d emulator-5554`, rồi thử Hot Reload bằng phím `r`.
 
+**`flutter --version` và `flutter doctor -v`:**
+
+![flutter --version, flutter doctor -v](screenshots/flutter-version-doctor.webp)
+
+**`flutter devices`:**
+
+```text
+PS D:\Mobile Develop> flutter devices
+Found 4 connected devices:
+  sdk gphone64 x86 64 (mobile) • emulator-5554 • android-x64    • Android 17 (API 37) (emulator)
+  Windows (desktop)            • windows       • windows-x64    • Microsoft Windows [Version 10.0.26300.10248]
+  Chrome (web)                 • chrome        • web-javascript • Google Chrome 158.0.8127.108
+  Edge (web)                   • edge          • web-javascript • Microsoft Edge 153.0.4234.32
+```
+
+**Ứng dụng Flutter chạy trên Android emulator:**
+
+![Flutter app on Android](screenshots/flutter-app-android.webp)
+
+**Hot Reload** (`Reloaded 1 of 757 libraries in 364ms`):
+
+![Flutter Hot Reload](screenshots/flutter-hot-reload.png)
+
 ### 1.3 React Native (Expo)
 
 1. Node.js LTS và npm đã có sẵn: `node -v` cho v24.19.0, `npm -v` cho 11.17.0.
@@ -57,6 +88,18 @@ Cùng một ứng dụng bộ đếm được xây dựng trên 3 framework. M�
 4. `npx expo-doctor` báo **20/20 checks passed. No issues detected!**
 5. Chạy `npx expo start` rồi nhấn `a`. Expo tự cài Expo Go lên emulator và mở app.
 6. Thử Fast Refresh: sửa `App.js`, nhấn Ctrl+S, app cập nhật ngay.
+
+**`node -v` và `npm -v`:**
+
+![node -v, npm -v](screenshots/rn-node-npm.png)
+
+**`npx expo-doctor`, `npx expo start` và ứng dụng chạy trên emulator qua Expo Go:**
+
+![expo-doctor, expo start, app running](screenshots/rn-expo-doctor-start-app.webp)
+
+**Metro bundler build thành công cho Android:**
+
+![expo start bundled](screenshots/rn-expo-start-bundled.webp)
 
 ### Cách chạy lại từng project
 
@@ -92,6 +135,52 @@ npx expo start   # nhấn "a" để mở trên Android emulator
 | 10 | `No pubspec.yaml file found` | Chạy `flutter run` ngoài thư mục project | `cd` vào `flutter_counter` trước |
 | 11 | `Android sdkmanager did not install NDK 28.2.13676358` | Flutter đòi đúng NDK 28.2, Gradle không tự tải được (sdkmanager đã bị thay bằng Android CLI) | Cài NDK qua SDK Manager (bản 30.0.16248370), đặt `ndkVersion = "30.0.16248370"` trong `flutter_counter/android/app/build.gradle.kts` |
 | 12 | `rn_counter` có sẵn repo git riêng | `create-expo-app` tự chạy `git init` | Xoá `rn_counter/.git` trước khi tạo repo chung cho Lab02 |
+
+### Ảnh minh hoạ lỗi
+
+**Lỗi 1: template Empty Activity tạo project Kotlin + Compose.** Cách sửa: chọn **Empty Views Activity**.
+
+![Compose instead of Java](screenshots/err01-compose-instead-of-java.webp)
+![Empty Views Activity](screenshots/err01-fix-empty-views-activity.png)
+
+**Lỗi 2: `does not contain a Gradle build`.**
+
+![No Gradle build](screenshots/err02-no-gradle-build.webp)
+
+**Lỗi 3: `cannot find symbol class TextView`.**
+
+![Cannot find TextView](screenshots/err03-cannot-find-textview.webp)
+
+**Lỗi 4: `Component activation exception`.**
+
+![Component activation exception](screenshots/err04-component-activation.webp)
+
+**Lỗi 7: cài plugin Flutter trong Android Studio bị `Connection reset`.**
+
+![Plugin connection reset](screenshots/err07-plugin-connection-reset.png)
+
+**Lỗi 9: `flutter run` chạy trên Windows thay vì Android** (cũng là thử thách "chạy trên nền tảng khác"):
+
+![Flutter on Windows](screenshots/flutter-app-windows.webp)
+
+**Lỗi 11: thiếu NDK khi build Flutter cho Android.**
+
+```text
+Package ndk not found.
+Package 28.2.13676358 not found.
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file 'D:\Mobile Develop\Lab\Lab2\flutter_counter\android\build.gradle.kts' line: 19
+
+* What went wrong:
+A problem occurred configuring project ':app'.
+> Android sdkmanager did not install NDK 28.2.13676358 into C:\Users\ACER\AppData\Local\Android\sdk.
+
+BUILD FAILED in 3m 28s
+Error: Gradle task assembleDebug failed with exit code 1
+```
 
 ---
 

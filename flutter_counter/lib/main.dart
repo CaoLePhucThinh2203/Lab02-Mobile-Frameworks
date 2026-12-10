@@ -35,13 +35,25 @@ class _CounterPageState extends State<CounterPage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                ElevatedButton(onPressed: () => setState(() => _count--), child: const Text('−')),
+                // Ngăn số âm: không giảm xuống dưới 0. Nhấn giữ: giảm 10.
+                ElevatedButton(
+                  onPressed: () => setState(() => _count = _count > 0 ? _count - 1 : 0),
+                  onLongPress: () => setState(() => _count = _count > 10 ? _count - 10 : 0),
+                  child: const Text('−'),
+                ),
                 const SizedBox(width: 12),
                 ElevatedButton(onPressed: () => setState(() => _count = 0), child: const Text('Reset')),
                 const SizedBox(width: 12),
-                ElevatedButton(onPressed: () => setState(() => _count++), child: const Text('+')),
+                // Nhấn giữ: tăng 10.
+                ElevatedButton(
+                  onPressed: () => setState(() => _count++),
+                  onLongPress: () => setState(() => _count += 10),
+                  child: const Text('+'),
+                ),
               ],
             ),
+            const SizedBox(height: 16),
+            const Text('Nhấn giữ − / + để giảm / tăng 10', style: TextStyle(fontSize: 12)),
           ],
         ),
       ),

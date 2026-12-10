@@ -159,7 +159,7 @@ npx expo start   # nhấn "a" để mở trên Android emulator
 
 ![Plugin connection reset](screenshots/err07-plugin-connection-reset.png)
 
-**Lỗi 9: `flutter run` chạy trên Windows thay vì Android** (cũng là thử thách "chạy trên nền tảng khác"):
+**Lỗi 9: `flutter run` chạy trên Windows thay vì Android.**
 
 ![Flutter on Windows](screenshots/flutter-app-windows.webp)
 
@@ -217,8 +217,24 @@ Xem chi tiết ở [mục 2](#2-lỗi-gặp-phải-và-cách-khắc-phục). L�
 
 ## 4. Thử thách tự chọn
 
-- [x] Chạy Flutter trên nền tảng khác: **Windows (desktop)**
-- [ ] Ngăn giá trị âm
-- [ ] Nhấn giữ (long-press)
-- [ ] Tạo APK
-- [ ] Tùy chỉnh giao diện
+Đã làm 2 thử thách, áp dụng cho cả 3 project:
+
+### 4.1 Ngăn giá trị âm
+
+Bộ đếm không xuống dưới 0. Đang ở 0 mà bấm **−** thì vẫn giữ 0.
+
+| Framework | Code |
+|---|---|
+| Jetpack Compose | `count = maxOf(0, count - 1)` |
+| Flutter | `_count = _count > 0 ? _count - 1 : 0` |
+| React Native | `setCount(Math.max(0, count - 1))` |
+
+### 4.2 Nhấn giữ (long-press)
+
+Nhấn giữ nút **+** để tăng 10. Nhấn giữ nút **−** để giảm 10, nhưng không xuống dưới 0.
+
+| Framework | Cách xử lý nhấn giữ |
+|---|---|
+| Jetpack Compose | `Button` của Material3 không có nhấn giữ, nên tự tạo `CounterButton` bằng `Surface` + `Modifier.combinedClickable(onClick = ..., onLongClick = ...)` |
+| Flutter | Thuộc tính `onLongPress` của `ElevatedButton` |
+| React Native | Prop `onLongPress` của `Pressable` |

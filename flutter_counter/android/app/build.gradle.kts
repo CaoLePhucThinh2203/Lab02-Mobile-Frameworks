@@ -7,7 +7,8 @@ plugins {
 android {
     namespace = "com.example.flutter_counter"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // Dùng NDK 30 đã cài trên máy (Flutter mặc định đòi 28.2.13676358)
+    ndkVersion = "30.0.16248370"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

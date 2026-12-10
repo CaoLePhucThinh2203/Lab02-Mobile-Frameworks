@@ -27,8 +27,8 @@ class _CounterPageState extends State<CounterPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text('Hello World – Flutter', style: TextStyle(fontSize: 24)),
-            const Text('Họ tên: Cao Le Phuc Thinh'),
-            const Text('MSSV: 24090024'),
+            const Text('Cao Le Phuc Thinh'),
+            const Text('24090024'),
             const SizedBox(height: 32),
             Text('$_count', style: const TextStyle(fontSize: 56)),
             const SizedBox(height: 24),

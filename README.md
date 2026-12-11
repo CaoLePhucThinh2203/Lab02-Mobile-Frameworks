@@ -2,7 +2,6 @@
 
 - **Họ tên:** Cao Le Phuc Thinh
 - **MSSV:** 24090024
-- **Video demo:** <!-- TODO: dán link video -->
 
 Cùng một ứng dụng bộ đếm được xây dựng trên 3 framework. Mỗi app hiển thị "Hello World – [Tên framework]", họ tên, MSSV, bộ đếm bắt đầu từ 0 và 3 nút **−**, **Reset**, **+**. Cả 3 app đều chạy trên máy ảo Android **Medium Phone API 37.0** (Android 17, x86_64).
 

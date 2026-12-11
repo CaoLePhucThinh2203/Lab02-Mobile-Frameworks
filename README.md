@@ -197,7 +197,6 @@ Error: Gradle task assembleDebug failed with exit code 1
 | **Quản lý trạng thái** | Tự đọc và ghi giá trị vào `TextView` (imperative) | `remember { mutableStateOf(0) }`, UI tự recompose | `StatefulWidget` + `setState()` | Hook `useState()` |
 | **Hot Reload / Fast Refresh** | Không có, phải build và cài lại (Apply Changes có giới hạn) | Live Edit / Apply Changes, có giới hạn | Hot Reload (`r`) rất nhanh (~0,4 s), giữ nguyên trạng thái | Fast Refresh khi lưu file, giữ nguyên trạng thái |
 | **Nền tảng hỗ trợ** | Android | Android (đa nền tảng qua Compose Multiplatform) | Android, iOS, Web, Windows, macOS, Linux | Android, iOS, Web |
-| **Trải nghiệm** | <!-- TODO: cảm nhận của bạn --> | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
 
 ### Câu hỏi
 
